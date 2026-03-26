@@ -1,0 +1,225 @@
+/* ============================================
+   Calculator — Core Styles
+   A minimal, modern arithmetic calculator UI.
+   ============================================ */
+
+/* --- Design Tokens --- */
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1b1b2f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-active: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #e8e8ed;
+  --text-dimmed: #9a9ab0;
+
+  --accent-operator: #3ecfcf;
+  --accent-operator-hover: #32b8b8;
+  --accent-evaluate: #f0734f;
+  --accent-evaluate-hover: #d9613f;
+  --accent-utility: #5c5c7a;
+  --accent-utility-hover: #6e6e90;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.45),
+                  0 8px 20px rgba(0, 0, 0, 0.3);
+
+  --font-stack: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+                'Segoe UI', sans-serif;
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-stack);
+  background: linear-gradient(160deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+}
+
+/* --- Google Font import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* --- Calculator Shell --- */
+.calc-wrapper {
+  width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  overflow: hidden;
+  animation: panelReveal 0.5s var(--transition-base) both;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Display / Screen --- */
+.calc-screen {
+  width: 100%;
+  padding: 28px 22px 18px;
+  font-size: 2rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  letter-spacing: 0.02em;
+  caret-color: var(--accent-operator);
+}
+
+.calc-screen::placeholder {
+  color: var(--text-dimmed);
+  opacity: 0.5;
+}
+
+/* --- Keypad Grid --- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* --- Key (Button) Base --- */
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  font-family: var(--font-stack);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              transform var(--transition-fast),
+              color var(--transition-fast);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.key:hover {
+  background: var(--surface-hover);
+}
+
+.key:active {
+  background: var(--surface-active);
+  transform: scale(0.95);
+}
+
+/* ripple-like flash on tap */
+.key::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.key:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* --- Operator Keys --- */
+.key--operator {
+  color: var(--accent-operator);
+  font-size: 1.3rem;
+}
+
+.key--operator:hover {
+  background: rgba(62, 207, 207, 0.08);
+}
+
+.key--operator:active {
+  background: rgba(62, 207, 207, 0.14);
+}
+
+/* --- Utility Keys (Clear, Backspace) --- */
+.key--utility {
+  color: var(--text-dimmed);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.key--utility:hover {
+  color: var(--text-primary);
+  background: rgba(92, 92, 122, 0.15);
+}
+
+/* --- Evaluate (Equals) Key --- */
+.key--evaluate {
+  background: var(--accent-evaluate);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.key--evaluate:hover {
+  background: var(--accent-evaluate-hover);
+}
+
+.key--evaluate:active {
+  background: #c45535;
+}
+
+/* --- Responsive --- */
+@media (max-width: 400px) {
+  .calc-wrapper {
+    width: 92vw;
+    border-radius: var(--radius-md);
+  }
+
+  .calc-screen {
+    font-size: 1.6rem;
+    padding: 22px 16px 14px;
+  }
+
+  .key {
+    padding: 16px 0;
+    font-size: 1rem;
+  }
+}
